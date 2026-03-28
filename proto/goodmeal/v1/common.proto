@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+// 公共类型定义：用户/帖子等基础结构（已移除群组与可见性，所有帖子默认对好友可见）
+package goodmeal.v1;
+
+import "google/protobuf/timestamp.proto";
+
+// 用户公共信息（用于展示）
+message User {
+  int64 id = 1;                              // 用户ID
+  string nickname = 2;                       // 昵称
+  string avatar_url = 3;                     // 头像URL（对象存储）
+  int32 total_points = 4;                    // 当前总积分（冗余）
+  int32 donations_count = 5;                 // 爱心餐次数（冗余）
+  string status = 6;                         // 账户状态（active/suspended/deleted）
+  google.protobuf.Timestamp created_at = 7;  // 创建时间
+  google.protobuf.Timestamp updated_at = 8;  // 更新时间
+}
+
+// 用户摘要信息（用于好友列表）
+message UserSummary {
+  int64 id = 1;          // 用户ID
+  string nickname = 2;   // 昵称
+  string avatar_url = 3; // 头像URL
+}
+
+// 帖子信息（动态）
+message Post {
+  int64 id = 1;                              // 帖子ID
+  int64 user_id = 2;                         // 作者用户ID
+  string image_url = 3;                      // 图片URL（对象存储）
+  string quick_phrase = 4;                   // 快捷用语
+  // 预留字段5和6（原可见性与群组），目前不再使用
+  reserved 5, 6;
+  google.protobuf.Timestamp created_at = 7;  // 创建时间
+}

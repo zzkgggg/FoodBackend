@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+import "goodmeal/v1/common.proto";
+
+// 用户模块：获取与更新当前用户
+
+message GetUserRequest {
+  int64 id = 1; // 目标用户ID
+}
+
+message GetUserResponse {
+  User user = 1; // 用户详情
+}
+
+message UpdateMeRequest {
+  string nickname = 1;   // 可选：昵称
+  string avatar_url = 2; // 可选：头像URL
+}
+
+message UpdateMeResponse {
+  User user = 1; // 更新后的用户
+}
+
+// gRPC 服务定义：用户服务
+service UsersService {
+  rpc GetUser (GetUserRequest) returns (GetUserResponse);
+  rpc UpdateMe (UpdateMeRequest) returns (UpdateMeResponse);
+}

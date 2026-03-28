@@ -1,0 +1,48 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+// 认证模块：验证码、注册、登录、登出
+
+message GetCodeRequest {
+  string phone = 1; // 可选：手机号
+  string email = 2; // 可选：邮箱
+}
+
+message GetCodeResponse {
+  string message = 1; // e.g., "code_sent"
+}
+
+message RegisterRequest {
+  string phone = 1;     // 可选：手机号
+  string email = 2;     // 可选：邮箱
+  string code = 3;      // 验证码
+  string password = 4;  // 可选：密码
+  string nickname = 5;  // 可选：昵称
+}
+
+message LoginRequest {
+  string phone = 1;     // 可选：手机号
+  string email = 2;     // 可选：邮箱
+  string code = 3;      // 可选：验证码
+  string password = 4;  // 可选：密码
+}
+
+message TokenResponse {
+  string access_token = 1; // 访问令牌
+  string token_type = 2;   // 一般为 "bearer"
+}
+
+message LogoutRequest {}
+
+message LogoutResponse {
+  string message = 1; // e.g., "ok"
+}
+
+// gRPC 服务定义：认证服务
+service AuthService {
+  rpc GetCode (GetCodeRequest) returns (GetCodeResponse);
+  rpc Register (RegisterRequest) returns (TokenResponse);
+  rpc Login (LoginRequest) returns (TokenResponse);
+  rpc Logout (LogoutRequest) returns (LogoutResponse);
+}

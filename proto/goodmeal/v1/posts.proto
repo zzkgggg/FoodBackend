@@ -1,0 +1,51 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+import "google/protobuf/timestamp.proto";
+import "goodmeal/v1/common.proto";
+
+// 分享与互动：发帖、时间线、详情、快捷回复（已移除群组与可见性，默认“好友可见”）
+
+message CreatePostRequest {
+  string image_url = 1;        // 图片URL
+  string quick_phrase = 2;     // 快捷用语
+}
+
+message CreatePostResponse {
+  Post post = 1; // 新创建的帖子
+}
+
+message FeedRequest {
+  int32 offset = 1; // 偏移量
+  int32 limit = 2;  // 返回条数
+}
+
+message FeedResponse {
+  repeated Post posts = 1; // 时间线帖子
+}
+
+message GetPostRequest {
+  int64 post_id = 1; // 帖子ID
+}
+
+message GetPostResponse {
+  Post post = 1; // 帖子详情
+}
+
+message ReplyPostRequest {
+  int64 post_id = 1;     // 帖子ID
+  string quick_reply = 2; // 快捷回复文本
+}
+
+message ReplyPostResponse {
+  string message = 1; // e.g., "ok"
+}
+
+// gRPC 服务定义：动态服务
+service PostsService {
+  rpc CreatePost (CreatePostRequest) returns (CreatePostResponse);
+  rpc Feed (FeedRequest) returns (FeedResponse);
+  rpc GetPost (GetPostRequest) returns (GetPostResponse);
+  rpc ReplyPost (ReplyPostRequest) returns (ReplyPostResponse);
+}

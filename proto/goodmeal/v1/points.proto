@@ -1,0 +1,17 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+// 积分模块：我的积分与捐赠统计
+
+message GetMyPointsRequest {}
+
+message GetMyPointsResponse {
+  int32 total_points = 1;   // 当前总积分
+  int32 donations_count = 2; // 捐赠次数
+}
+
+// gRPC 服务定义：积分服务
+service PointsService {
+  rpc GetMyPoints (GetMyPointsRequest) returns (GetMyPointsResponse);
+}

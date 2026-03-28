@@ -1,0 +1,45 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+import "goodmeal/v1/common.proto";
+
+// 好友模块：列表、添加、接受、删除
+
+message ListFriendsRequest {}
+
+message ListFriendsResponse {
+  repeated UserSummary friends = 1; // 好友列表
+}
+
+message AddFriendRequest {
+  int64 user_id = 1; // 目标用户ID
+}
+
+message AddFriendResponse {
+  string message = 1; // e.g., "request_sent"
+}
+
+message AcceptFriendRequest {
+  int64 requester_id = 1; // 请求发起方ID
+}
+
+message AcceptFriendResponse {
+  string message = 1; // e.g., "accepted"
+}
+
+message DeleteFriendRequest {
+  int64 user_id = 1; // 对端用户ID
+}
+
+message DeleteFriendResponse {
+  string message = 1; // e.g., "deleted"
+}
+
+// gRPC 服务定义：好友服务
+service FriendsService {
+  rpc ListFriends (ListFriendsRequest) returns (ListFriendsResponse);
+  rpc AddFriend (AddFriendRequest) returns (AddFriendResponse);
+  rpc AcceptFriend (AcceptFriendRequest) returns (AcceptFriendResponse);
+  rpc DeleteFriend (DeleteFriendRequest) returns (DeleteFriendResponse);
+}
