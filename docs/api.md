@@ -18,6 +18,7 @@ Metadata
 ## UsersService
 - `GetUser(GetUserRequest{ id }) -> GetUserResponse{ User }`
 - `UpdateMe(UpdateMeRequest{ nickname?, avatar_url? }) -> UpdateMeResponse{ User }`
+- `GetMyProfile(GetMyProfileRequest) -> GetMyProfileResponse{ UserProfile }`
 
 ## FriendsService
 - `ListFriends(ListFriendsRequest) -> ListFriendsResponse{ repeated UserSummary }`
@@ -29,7 +30,11 @@ Metadata
 - `CreatePost(CreatePostRequest{ image_url, quick_phrase }) -> CreatePostResponse{ Post }`
 - `Feed(FeedRequest{ offset, limit }) -> FeedResponse{ repeated Post }`
 - `GetPost(GetPostRequest{ post_id }) -> GetPostResponse{ Post }`
+- `ListReplies(ListRepliesRequest{ post_id, offset, limit }) -> ListRepliesResponse{ repeated PostReply }`
 - `ReplyPost(ReplyPostRequest{ post_id, quick_reply }) -> ReplyPostResponse{ message }`
+
+## MediaService
+- `UploadImage(UploadImageRequest{ content, filename, content_type }) -> UploadImageResponse{ image_url, storage_key, local_path }`
 
 ## PointsService
 - `GetMyPoints(GetMyPointsRequest) -> GetMyPointsResponse{ total_points, donations_count }`
@@ -37,4 +42,6 @@ Metadata
 Notes
 - Protos live in `proto/goodmeal/v1/*.proto`.
 - Generate stubs via `python backend/scripts/gen_protos.py`.
+- `Post` 现已包含作者摘要 `author` 与 `replies_count`，便于 Feed 卡片直接渲染。
+- `UserSummary` 现已包含 `total_points`、`posts_count`、`last_active_at`，便于好友列表直接展示扩展信息。
 - See `backend/app/utils/proto_mapping.py` for ORM -> protobuf mapping.

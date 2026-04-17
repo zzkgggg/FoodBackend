@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package goodmeal.v1;
+
+// 媒体模块：图片上传，供发帖前置使用
+
+message UploadImageRequest {
+  bytes content = 1;        // 图片二进制内容
+  string filename = 2;      // 原始文件名，可为空
+  string content_type = 3;  // MIME 类型，例如 image/jpeg
+}
+
+message UploadImageResponse {
+  string image_url = 1;    // 对外可保存的图片地址
+  string storage_key = 2;  // 存储键
+  string local_path = 3;   // 本地开发环境下的实际文件路径
+}
+
+service MediaService {
+  rpc UploadImage (UploadImageRequest) returns (UploadImageResponse);
+}

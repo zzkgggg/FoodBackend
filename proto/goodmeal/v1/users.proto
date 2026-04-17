@@ -23,8 +23,15 @@ message UpdateMeResponse {
   User user = 1; // 更新后的用户
 }
 
+message GetMyProfileRequest {}
+
+message GetMyProfileResponse {
+  UserProfile profile = 1; // 当前用户主页数据
+}
+
 // gRPC 服务定义：用户服务
 service UsersService {
   rpc GetUser (GetUserRequest) returns (GetUserResponse);
   rpc UpdateMe (UpdateMeRequest) returns (UpdateMeResponse);
+  rpc GetMyProfile (GetMyProfileRequest) returns (GetMyProfileResponse);
 }

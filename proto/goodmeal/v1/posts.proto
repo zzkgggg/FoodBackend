@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package goodmeal.v1;
 
-import "google/protobuf/timestamp.proto";
 import "goodmeal/v1/common.proto";
 
 // 分享与互动：发帖、时间线、详情、快捷回复（已移除群组与可见性，默认“好友可见”）
@@ -33,6 +32,16 @@ message GetPostResponse {
   Post post = 1; // 帖子详情
 }
 
+message ListRepliesRequest {
+  int64 post_id = 1; // 帖子ID
+  int32 offset = 2;  // 偏移量
+  int32 limit = 3;   // 返回条数
+}
+
+message ListRepliesResponse {
+  repeated PostReply replies = 1; // 帖子回复列表
+}
+
 message ReplyPostRequest {
   int64 post_id = 1;     // 帖子ID
   string quick_reply = 2; // 快捷回复文本
@@ -47,5 +56,6 @@ service PostsService {
   rpc CreatePost (CreatePostRequest) returns (CreatePostResponse);
   rpc Feed (FeedRequest) returns (FeedResponse);
   rpc GetPost (GetPostRequest) returns (GetPostResponse);
+  rpc ListReplies (ListRepliesRequest) returns (ListRepliesResponse);
   rpc ReplyPost (ReplyPostRequest) returns (ReplyPostResponse);
 }

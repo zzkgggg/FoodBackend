@@ -1,5 +1,9 @@
+from __future__ import annotations
+
+from typing import Optional
 from pydantic_settings import BaseSettings
 from pydantic import Field
+from pathlib import Path
 
 
 class Settings(BaseSettings):
@@ -26,15 +30,20 @@ class Settings(BaseSettings):
     redis_host: str = Field(default="127.0.0.1")
     redis_port: int = Field(default=6379)
     redis_db: int = Field(default=0)
-    redis_password: str | None = None
+    redis_password: Optional[str] = None
     redis_key_prefix: str = Field(default="gm:")  # 业务 Key 前缀，便于区分环境
 
     # Tencent COS (object storage) - placeholders
-    cos_secret_id: str | None = None  # 建议实际环境使用 STS 临时密钥
-    cos_secret_key: str | None = None
-    cos_region: str | None = None
-    cos_bucket: str | None = None
-    cos_public_base: str | None = None  # 公开访问前缀，如 https://<bucket>.cos.<region>.myqcloud.com
+    cos_secret_id: Optional[str] = None  # 建议实际环境使用 STS 临时密钥
+    cos_secret_key: Optional[str] = None
+    cos_region: Optional[str] = None
+    cos_bucket: Optional[str] = None
+    cos_public_base: Optional[str] = None  # 公开访问前缀，如 https://<bucket>.cos.<region>.myqcloud.com
+
+    # 媒体上传配置
+    media_local_dir: str = Field(default=str(Path(__file__).resolve().parents[2] / "uploads"))
+    media_public_base: Optional[str] = None  # 本地文件若经 Nginx/CDN 暴露，可配置公开前缀
+    grpc_max_message_bytes: int = Field(default=10 * 1024 * 1024)  # 默认放宽到 10 MiB，供图片上传使用
 
     class Config:
         env_file = ".env"

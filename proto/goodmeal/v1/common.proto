@@ -19,9 +19,18 @@ message User {
 
 // 用户摘要信息（用于好友列表）
 message UserSummary {
-  int64 id = 1;          // 用户ID
-  string nickname = 2;   // 昵称
-  string avatar_url = 3; // 头像URL
+  int64 id = 1;                              // 用户ID
+  string nickname = 2;                       // 昵称
+  string avatar_url = 3;                     // 头像URL
+  int32 total_points = 4;                    // 当前积分，便于好友列表展示
+  int32 posts_count = 5;                     // 发帖数，便于个人主页/好友列表展示
+  google.protobuf.Timestamp last_active_at = 6; // 最近活跃时间
+}
+
+// 用户主页摘要信息（用于“我的”页面）
+message UserProfile {
+  User user = 1;          // 用户基础信息
+  int32 posts_count = 2;  // 发帖总数
 }
 
 // 帖子信息（动态）
@@ -33,4 +42,16 @@ message Post {
   // 预留字段5和6（原可见性与群组），目前不再使用
   reserved 5, 6;
   google.protobuf.Timestamp created_at = 7;  // 创建时间
+  UserSummary author = 8;                    // 作者摘要信息，便于 Feed 直接展示
+  int32 replies_count = 9;                   // 回复数
+}
+
+// 帖子回复信息（用于帖子详情/回复列表）
+message PostReply {
+  int64 id = 1;                              // 回复ID
+  int64 post_id = 2;                         // 帖子ID
+  int64 user_id = 3;                         // 回复作者ID
+  string quick_reply = 4;                    // 快捷回复文本
+  google.protobuf.Timestamp created_at = 5;  // 创建时间
+  UserSummary author = 6;                    // 回复作者摘要
 }

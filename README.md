@@ -2,7 +2,7 @@
 
 This repo hosts:
 - `backend/`: gRPC backend (Python, SQLAlchemy, MySQL, Redis)
-- `mobile/ios/`: SwiftUI + WatchKit client
+- `frontend/`: Ios App frontend 
 - `docs/`: API docs (gRPC)
 
 ## Quick Start (Backend)
@@ -10,8 +10,15 @@ This repo hosts:
 1) Prepare env vars
    - Copy `backend/.env.example` to `backend/.env` and edit fields (DB host, user, password, name, Redis, secret key).
 
-2) Install deps (Python 3.11+ recommended)
-   - `pip install -r backend/requirements.txt`
+2) Create uv virtual environment and install deps
+   - Recommended commands:
+
+```bash
+cd /Users/zzk/workspace/FoodBackend/backend
+uv venv .venv --prompt foodbackend
+source .venv/bin/activate
+uv pip install --python .venv/bin/python -r requirements.txt pytest
+```
 
 3) Init database (schema + seed)
    - `python backend/scripts/init_db.py`
@@ -19,9 +26,17 @@ This repo hosts:
 4) Generate protobuf stubs
    - `python backend/scripts/gen_protos.py`
 
-5) Start gRPC server
-   - From `backend/`: `python -m app.grpc_server`
-   - Default: `0.0.0.0:50051`
+5) Run tests and start server
+   - Recommended commands:
+
+```bash
+cd /Users/zzk/workspace/FoodBackend/backend
+source .venv/bin/activate
+python -m unittest discover -s tests -v
+python -m app.grpc_server
+```
+
+   - Default gRPC address: `0.0.0.0:50051`
 
 ### Health Check
 - Service: `goodmeal.v1.HealthService`
